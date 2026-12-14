@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package telemetry;
+
+// Сообщение показания счетчика
+message MeterReading {
+  string sensor_id = 1;      // Уникальный ID датчика
+  double temperature = 2;    // Температура (double занимает 8 байт)
+  int32 battery_level = 3;   // Заряд батареи (int32 оптимизируется через VarInt)
+  int64 timestamp = 4;
+}
+
+// Сообщение подтверждения (для Шага 2)
+message Ack {
+  int32 records_saved = 1;
+}
+
+// Сервис для Шага 2 (Client Streaming)
+service MeterService {
+  rpc SendReading(stream MeterReading) returns (Ack);
+}

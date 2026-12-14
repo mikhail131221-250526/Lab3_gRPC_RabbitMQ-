@@ -1,0 +1,7 @@
+﻿grpcio
+grpcio-tools
+asyncpg
+aio-pika
+googleapis-common-protos
+python-dotenv
+grpcio-status
